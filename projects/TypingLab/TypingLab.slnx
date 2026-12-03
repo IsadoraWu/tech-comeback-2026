@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/TypingLab.Web/TypingLab.Web.csproj" />
+  <Project Path="tests/TypingLab.PersistenceCheck/TypingLab.PersistenceCheck.csproj" />
+</Solution>

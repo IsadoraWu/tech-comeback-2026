@@ -1,0 +1,97 @@
+@page "/"
+@using Microsoft.AspNetCore.Components.Web
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TypingLab</title>
+    <link rel="stylesheet" href="/practice.css" />
+</head>
+<body>
+    <main>
+        <header class="site-header">
+            <h1>TypingLab</h1>
+            <div id="timer" hidden>時間 <time id="elapsedTime">00:00</time></div>
+            <div id="accountHeader" hidden>
+                <span id="email"></span>
+                <button id="logout" type="button">登出</button>
+            </div>
+        </header>
+        <p id="notice" role="status"></p>
+        <form id="account" hidden>
+            <label>信箱 <input name="email" type="email" required autocomplete="username" /></label>
+            <label>密碼 <input name="password" type="password" required /></label>
+            <button type="submit" value="login">登入</button>
+            <button type="submit" value="register">註冊</button>
+        </form>
+        <section id="member" hidden>
+            <div id="lobby">
+                <button id="chooseMode" type="button">短文輸入</button>
+                <button id="showHistory" type="button">紀錄查詢</button>
+            </div>
+            <form id="configuration" hidden>
+                <label>難度 <select id="difficulty" required></select></label>
+                <button id="start" type="submit">開始挑戰</button>
+                <button id="back" type="button">返回</button>
+            </form>
+            <section id="game" hidden>
+                <h2 id="round"></h2>
+                <p>上排是題文，下排是已確認的輸入。空格以「␣」表示。</p>
+                <div class="practice-board">
+                    <div id="comparison" aria-hidden="true"></div>
+                    <label for="entry">輸入短文</label>
+                    <textarea id="entry" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+                    <div id="pausePanel" hidden>
+                        <div class="pause-menu">
+                            <strong>已暫停</strong>
+                            <button id="resume" type="button">回到挑戰（ESC）</button>
+                            <button id="finishPaused" type="button">正常結束挑戰</button>
+                        </div>
+                    </div>
+                </div>
+                <p id="gameStatus" aria-live="polite"></p>
+                <button id="next" type="button" hidden>下一篇（Enter）</button>
+                <button id="finish" type="button">結束挑戰並結算</button>
+                <button id="abandon" type="button">放棄挑戰</button>
+            </section>
+            <section id="result" hidden>
+                <h2>成績結果</h2>
+                <p id="scores"></p>
+                <p id="syncStatus" role="status"></p>
+                <form id="reauth" aria-label="重新登入以同步成績" hidden>
+                    <label>信箱 <input name="email" type="email" required autocomplete="username" /></label>
+                    <label>密碼 <input name="password" type="password" required autocomplete="current-password" /></label>
+                    <button type="submit">重新登入</button>
+                </form>
+                <button id="retry" type="button" hidden>重新同步</button>
+                <button id="newChallenge" type="button">開始新挑戰</button>
+                <button id="resultBack" type="button">回到首頁</button>
+            </section>
+            <section id="history" hidden>
+                <h2>紀錄查詢</h2>
+                <label>模式
+                    <select id="historyMode">
+                        <option value="">全部</option>
+                        <option value="Passage">短文</option>
+                        <option value="Vocabulary">詞彙</option>
+                    </select>
+                </label>
+                <label>難度
+                    <select id="historyDifficulty">
+                        <option value="">全部</option>
+                        <option value="Beginner">初級</option>
+                        <option value="Intermediate">中級</option>
+                        <option value="Advanced">高級</option>
+                    </select>
+                </label>
+                <button id="historyBack" type="button">回到首頁</button>
+                <p id="historyEmpty" role="status" hidden>目前沒有這類成績。</p>
+                <ol id="historyRows"></ol>
+            </section>
+        </section>
+    </main>
+    <script src="/practice.js"></script>
+</body>
+</html>

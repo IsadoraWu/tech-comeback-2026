@@ -1,0 +1,22 @@
+body { max-width: 54rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; color: #172433; }
+button, select, input, textarea { font: inherit; margin: .2rem; }
+button:disabled { color: #555; }
+textarea { display: block; width: 100%; box-sizing: border-box; }
+.site-header { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: .5rem; }
+.site-header h1 { grid-column: 1; margin-block: .5rem; }
+#timer { grid-column: 2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#accountHeader { grid-column: 3; text-align: right; overflow-wrap: anywhere; }
+.history-mistakes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem 1rem; list-style: none; padding: 0; margin-block: .5rem; overflow-wrap: anywhere; }
+@media (max-width: 32rem) {
+  .site-header h1 { font-size: 1.25rem; }
+}
+#comparison { display: flex; flex-wrap: wrap; gap: .25rem; margin-block: 1rem; }
+.column { display: grid; width: 2rem; text-align: center; }
+.column span { background: #f1f4f8; min-height: 1.8rem; }
+.column span + span { border-top: 1px solid #ccd5e1; }
+.column .wrong { color: #a50e24; background: #ffe3e7; font-weight: bold; }
+#gameStatus { font-weight: 600; }
+.practice-board { position: relative; }
+#pausePanel { position: absolute; inset: 0; background: #17243333; }
+#pausePanel:not([hidden]) { display: grid; place-items: center; }
+.pause-menu { padding: .75rem; background: white; border: 1px solid #ccd5e1; }

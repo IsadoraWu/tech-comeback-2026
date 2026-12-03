@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypingLab 短文輸入原型</title>
+<style>
+  body { max-width: 52rem; margin: 3rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; color: #172433; }
+  #comparison { display: flex; flex-wrap: wrap; gap: .25rem; margin-block: 1rem; }
+  .column { display: grid; grid-template-rows: 1fr 1fr; width: 2rem; text-align: center; }
+  .column span { background: #f1f4f8; min-height: 1.8rem; }
+  .column span + span { border-top: 1px solid #ccd5e1; }
+  .column .wrong { color: #a50e24; background: #ffe3e7; font-weight: bold; }
+  textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; }
+  button { font: inherit; }
+</style>
+<main>
+  <h1>TypingLab 短文輸入原型</h1>
+  <p>上排是題目，下排是已輸入的內容。空格以「␣」表示。按 ESC 可暫停。</p>
+  <p id="target" style="display: none;"></p>
+  <div id="comparison" aria-hidden="true"></div>
+  <label for="entry">輸入短文</label>
+  <textarea id="entry" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" readonly></textarea>
+  <p id="status" role="status">尚未開始</p>
+  <button id="start" type="button">開始</button>
+  <button id="resume" type="button" hidden>回到挑戰</button>
+  <button id="reset" type="button" hidden>重新開始</button>
+  <h2>首次中文字錯誤</h2>
+  <p id="empty">目前沒有紀錄。</p>
+  <ol id="mistakes"></ol>
+</main>
+<script src="typing.js"></script>
+</html>

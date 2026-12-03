@@ -1,0 +1,20 @@
+name: typinglab
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: typinglab
+      POSTGRES_USER: typinglab
+      POSTGRES_PASSWORD: ${TYPINGLAB_DB_PASSWORD:?Set TYPINGLAB_DB_PASSWORD for local development}
+    ports:
+      - "127.0.0.1:${TYPINGLAB_DB_PORT:-55432}:5432"
+    volumes:
+      - typinglab-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U typinglab -d typinglab"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+volumes:
+  typinglab-data:
+    name: ${TYPINGLAB_DB_VOLUME:-typinglab-data}
